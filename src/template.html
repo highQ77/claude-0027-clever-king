@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 60'%3E%3Cpath fill='%23f0b64a' d='M12 54 5 14l17 14L40 6l18 22 17-14-7 40z'/%3E%3C/svg%3E">
+<title>機靈王</title>
+<style>/*CSS*/</style>
+</head>
+<body data-page="load">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".45" stop-color="#f0b64a"/><stop offset="1" stop-color="#a5641c"/></linearGradient>
+  <radialGradient id="po" cx=".36" cy=".26" r=".85"><stop stop-color="#fffaf0"/><stop offset=".55" stop-color="#efe2cb"/><stop offset="1" stop-color="#a98e74"/></radialGradient>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M14.5 5 7.5 12l7 7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 5 4 9.5 8.5 14M4.5 9.5H14a5 5 0 0 1 0 10h-4"/></symbol>
+  <symbol id="i-hint" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></symbol>
+  <symbol id="i-emo" viewBox="0 0 24 24"><path d="M4 5.5h16v11h-8.5L7 20.5v-4H4z"/><path d="M9 9.5v1M15 9.5v1M9 12.7q3 2.2 6 0"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
+  <symbol id="i-learn" viewBox="0 0 24 24"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500zM12 6.500v13"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M7.500 15l4-5 3.500 3 5-7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.700v.1"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4.5c4-2.5 7 2.5 12 0v9c-5 2.5-8-2.5-12 0"/></symbol>
+  <symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M6 5v14M18 5.5 9.5 12l8.5 6.5z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15.5 5.5 8 12l7.5 6.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M8.5 5.5 16 12l-7.5 6.5"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><path d="M18 5v14M6 5.5 14.5 12 6 18.5z"/></symbol>
+  <symbol id="k-body" viewBox="0 0 80 72"><path d="M22 27 17 8l11 8L40 4l12 12 11-8-5 19z" fill="url(#au)" stroke="#6b3a0e"/><circle cx="17" cy="7" r="2.6" fill="url(#au)"/><circle cx="40" cy="4" r="2.8" fill="url(#au)"/><circle cx="63" cy="7" r="2.6" fill="url(#au)"/><ellipse cx="40" cy="46" rx="29" ry="24" fill="url(#po)"/><circle cx="21" cy="52" r="4.5" fill="#e0503a" opacity=".45"/><circle cx="59" cy="52" r="4.5" fill="#e0503a" opacity=".45"/></symbol>
+</defs></svg>
+
+<div id="stage" role="application" tabindex="0" aria-label="五子棋棋盤。方向鍵移動游標，Enter 落子。"></div>
+<div id="frame" aria-hidden="true"></div>
+<div id="bars" aria-hidden="true"><i></i><i></i></div>
+
+<section id="loading" aria-label="載入中">
+  <div class="ld-frame"></div><div class="ld-frame"></div>
+  <div class="ld-row ld-ref" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><svg class="ld-crown" viewBox="0 0 60 40"><path fill="url(#au)" d="M4 38 0 8l14 12L30 0l16 20L60 8l-4 30z"/></svg></div>
+  <div class="ld-line"></div><div class="ld-hit"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ld-row"><i></i><i></i><i></i><i></i><i></i><svg class="ld-crown" viewBox="0 0 60 40"><path fill="url(#au)" d="M4 38 0 8l14 12L30 0l16 20L60 8l-4 30z"/></svg></div>
+  <p class="ld-text">擺好棋盤</p>
+  <p class="ld-skip">點一下跳過</p>
+</section>
+
+<main id="menu" class="page">
+  <h1><span>機</span><span>靈</span><span>王</span><em aria-hidden="true">機靈王</em></h1>
+  <p class="lede">先連成五子，就能摘下他的王冠。</p>
+  <fieldset class="levels"><legend>選擇對手</legend>
+    <button data-level="low" aria-pressed="false"><svg viewBox="0 0 80 72"><use href="#k-body"/><path d="M24 44q5 4 10 0M46 44q5 4 10 0" class="f"/><ellipse cx="40" cy="55" rx="3" ry="4" fill="#8a1710"/></svg><b>低</b><span>打瞌睡的王</span><small>適合輕鬆下幾局</small><em></em></button>
+    <button data-level="mid" aria-pressed="true"><svg viewBox="0 0 80 72"><use href="#k-body"/><ellipse cx="29" cy="45" rx="3.6" ry="5"/><ellipse cx="51" cy="45" rx="3.6" ry="5"/><path d="m24 36 9 1.5M56 36l-9 1.5M34 54q6 6 12 0" class="f"/></svg><b>中</b><span>認真的王</span><small>會往前多看幾步</small><em></em></button>
+    <button data-level="high" aria-pressed="false"><svg viewBox="0 0 80 72"><use href="#k-body"/><ellipse cx="29" cy="46" rx="4" ry="5"/><ellipse cx="51" cy="46" rx="4" ry="5"/><path d="m22 34 12 6M58 34l-12 6" class="f"/><path d="M32 54h16q-2 9-8 9t-8-9" fill="#8a1710"/></svg><b>高</b><span>全力的王</span><small>擅長連續衝四</small><em></em></button>
+  </fieldset>
+  <div class="row side"><div class="seg" role="group" aria-label="執子">
+    <button data-side="0" aria-pressed="true"><i class="st b"></i>執黑先手</button>
+    <button data-side="1" aria-pressed="false"><i class="st w"></i>執白後手</button>
+  </div><button id="resume" hidden></button></div>
+  <div class="row play"><button class="primary" id="go">開始對局</button><button class="ghost" id="duoBtn"><i class="st b"></i><i class="st w"></i>雙人對戰</button></div>
+</main>
+<nav id="nav" aria-label="更多"><button id="learnBtn"><svg><use href="#i-learn"/></svg>教學</button><button id="lastReview" hidden><svg><use href="#i-chart"/></svg>評析</button><button id="aboutBtn"><svg><use href="#i-info"/></svg>關於</button></nav>
+<div id="about" hidden><div class="lac" role="dialog" aria-modal="true" aria-labelledby="aTitle"><h2 id="aTitle">關於機靈王</h2>
+  <p>一款 3D 五子棋。機靈王戴著王冠等你挑戰，先連成五子，王冠就歸你。</p>
+  <div class="cols"><section><h3>怎麼玩</h3><p>黑棋先下，雙方輪流把棋子放在線的交叉點。</p><p>橫、直、斜任一方向先連成五顆就贏，超過五顆也算。沒有禁手。</p></section>
+  <section><h3>三種玩法</h3><p>單人挑戰低、中、高三階的機靈王。</p><p>雙人各用一台裝置，輸入同一組房號連線對弈。</p><p>下完可以看評析，找出關鍵的一手。</p></section></div>
+  <section><h3>操作</h3><p>滑鼠點一下落子。觸控點一下預覽，再點一次落子。</p><p>鍵盤用方向鍵移動，Enter 落子。</p></section>
+  <div class="by"><span>開發者</span><strong>Claude x William77</strong><small>音樂：Cutie-Patootie，Music by Eric Matyas，www.soundimage.org。字型：WD XL Lubrifont。使用 three.js 與 PeerJS 製作。</small></div>
+  <div class="row"><button class="ghost" id="aLearn">看新手教學</button><button class="ghost" id="aClose">關閉</button></div></div></div>
+
+<section id="learn" class="page" hidden>
+  <button class="ghost ic back" data-act="menu"><svg><use href="#i-home"/></svg>選單</button>
+  <aside class="lac"><p class="step" id="lStep"></p><h2 id="lTitle"></h2><p id="lText"></p><p id="lMsg" aria-live="polite"></p>
+    <div class="row"><button class="ghost" id="lPrev">上一課</button><button class="ghost" id="lNext">跳過</button><button class="primary" id="lPlay" hidden>挑戰低階</button></div></aside>
+</section>
+
+<section id="duo" class="page" hidden>
+  <button class="ghost ic back" data-act="menu"><svg><use href="#i-home"/></svg>選單</button>
+  <aside class="lac"><h2>雙人對戰</h2>
+    <div id="dPick"><p>小黑先手，小白後手。兩台裝置輸入同一組房號，就能對弈。</p>
+      <div class="seg" role="group" aria-label="開房間時擔任"><button data-as="0" aria-pressed="true"><i class="st b"></i>我當小黑</button><button data-as="1" aria-pressed="false"><i class="st w"></i>我當小白</button></div>
+      <button class="primary" id="dHost">開房間</button>
+      <form id="dForm"><label for="dCode">已經有房號</label><div><input id="dCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="5 碼房號"><button class="ghost" id="dJoin" disabled>加入</button></div></form></div>
+    <div id="dWait" hidden><p id="dHint"></p><output id="dRoom" aria-label="房號"></output><p class="dots" id="dStat"></p><div class="row"><button class="ghost" id="dCopy">複製房號</button><button class="ghost" id="dCancel">取消</button></div></div>
+    <p id="dErr" role="alert"></p>
+  </aside>
+</section>
+
+<section id="game" class="page" hidden>
+  <header><button class="ghost ic" data-act="menu"><svg><use href="#i-home"/></svg>選單</button><p class="lv"><b></b><span></span></p></header>
+  <p id="say" aria-live="polite"></p>
+  <div id="callout" aria-hidden="true"></div>
+  <p id="tip"></p>
+  <div id="emo" class="lac" hidden role="group" aria-label="說一句話"></div>
+  <footer><div class="dock lac">
+    <div class="who" id="pYou"><i class="st"></i><p><b>你</b><span></span></p></div>
+    <div class="acts"><button class="tool" id="undo"><svg><use href="#i-undo"/></svg>悔棋</button><button class="tool" id="hintBtn"><svg><use href="#i-hint"/></svg><span>提示</span></button><button class="tool" id="resign"><svg><use href="#i-flag"/></svg><span>認輸</span></button></div>
+    <div class="who r" id="pKing"><i class="st"></i><p><b>機靈王</b><span></span></p></div>
+  </div></footer>
+  <div id="result" class="lac" hidden role="dialog" aria-labelledby="rTitle"><h2 id="rTitle"></h2><dl id="rText"></dl>
+    <div class="row"><button class="primary" id="toReview">看評析</button><button class="ghost" id="again">再來一局</button><button class="ghost" data-act="menu">回選單</button></div></div>
+</section>
+
+<section id="review" class="page" hidden>
+  <button class="ghost ic back" data-act="menu"><svg><use href="#i-home"/></svg>選單</button>
+  <aside class="lac" id="panel">
+    <div class="an" id="busy"><h2>正在覆盤</h2><p id="busyText"></p><div class="bar"><i></i></div></div>
+    <div class="an" id="report" hidden>
+      <header><div><h2 id="vTitle"></h2><p id="vSub"></p></div><div class="acc"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" id="ring" pathLength="100"/></svg><p><b id="acc"></b><span>準確度</span></p></div></header>
+      <figure><figcaption>你的勝率</figcaption><div id="chart"></div></figure>
+      <div id="card" aria-live="polite"></div>
+      <div class="ctl"><button data-step="first" aria-label="回到開局"><svg><use href="#i-first"/></svg></button><button data-step="-1" aria-label="上一手"><svg><use href="#i-prev"/></svg></button><button data-step="play">播放</button><button data-step="1" aria-label="下一手"><svg><use href="#i-next"/></svg></button><button data-step="last" aria-label="跳到終局"><svg><use href="#i-last"/></svg></button></div>
+      <div class="tools"><button class="ghost" id="nums" aria-pressed="true">手數</button><button class="ghost" id="nextBad">下一個失誤</button><button class="ghost" id="again2">再來一局</button></div>
+      <ol id="list" aria-label="逐手紀錄"></ol>
+    </div>
+  </aside>
+</section>
+
+<div id="ask" class="lac" role="alertdialog" aria-labelledby="askText" hidden><p id="askText"></p><div class="row"></div></div>
+<button id="lang" class="ghost"></button>
+<button id="music" class="ghost ic" aria-pressed="true"><svg><use href="#i-note"/></svg></button>
+<button id="sound" class="ghost ic" aria-pressed="true"><svg><use href="#i-on"/></svg></button>
+<div id="veil" aria-hidden="true" hidden><div><div class="vw"></div><i></i><svg viewBox="0 0 80 50"><path d="M12 46 5 12l17 14L40 6l18 20 17-14-7 34z" fill="url(#au)" stroke="#5a2c0a" stroke-width="1.5"/><path d="M12.5 41h55" stroke="#fff3c4" stroke-width="1.5"/><circle cx="5" cy="10" r="3.5" fill="url(#au)" stroke="#5a2c0a"/><circle cx="40" cy="5" r="4" fill="url(#au)" stroke="#5a2c0a"/><circle cx="75" cy="10" r="3.5" fill="url(#au)" stroke="#5a2c0a"/><path d="m40 29 4 5-4 5-4-5z" fill="#d8200f" stroke="#5a0a04"/><path d="m23 32 3 4-3 4-3-4zM57 32l3 4-3 4-3-4z" fill="#2fae80" stroke="#0a4a34"/></svg></div></div>
+<script>/*JS*/</script>
+</body>
+</html>

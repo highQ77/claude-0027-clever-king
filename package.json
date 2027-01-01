@@ -1,0 +1,14 @@
+{
+  "name": "ji-ling-wang-gomoku",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/engine.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "peerjs": "^1.5.5",
+    "three": "^0.188.0"
+  }
+}
